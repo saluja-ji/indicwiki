@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An authentic Indic literature assistant powered by Gemini AI and digitized archives from Wikimedia Commons and Wikisource.">
+    <title>Indic Literature Assistant — Scoped Literary Conversations</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Top Navigation -->
+        <header class="app-header" id="app-header">
+            <div class="brand" id="brand-home" role="button" tabindex="0" title="Return to Wikimedia Heritage Portal">
+                <div class="brand-mark" title="Wikimedia Commons Connected">
+                    <!-- Wikimedia emblem -->
+                    <svg class="brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="1.8" stroke="var(--accent-primary)"/>
+                        <path d="M12 6v12M6 12h12" stroke-width="1.5" stroke="var(--accent-light)"/>
+                        <circle cx="12" cy="12" r="4" fill="var(--accent-primary)"/>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">Indic Literature</h1>
+                        <span class="brand-badge">Wikimedia Commons</span>
+                    </div>
+                    <span class="brand-tagline">Scoped Literary Assistant · Powered by Gemini</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Home / Heritage Portal Quick Button -->
+                <button class="btn-portal-home" id="btn-portal-home" type="button" title="View Wikimedia Heritage Portal">
+                    <span>🏛️ Portal</span>
+                </button>
+
+                <!-- Author Dropdown Selector -->
+                <div class="author-dropdown-container">
+                    <button class="author-toggle-btn" id="author-toggle-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Switch active author">
+                        <span class="author-dot"></span>
+                        <span class="author-current-name" id="author-current-name">Select Author</span>
+                        <span class="chevron-icon">▾</span>
+                    </button>
+
+                    <!-- Author Dropdown & Search Panel -->
+                    <div class="author-menu" id="author-menu" hidden>
+                        <div class="menu-search-wrap">
+                            <input 
+                                type="text" 
+                                class="menu-search-input" 
+                                id="author-search-input" 
+                                placeholder="Search catalog or discover on Wikimedia..."
+                                autocomplete="off"
+                            >
+                            <span class="search-icon">⌕</span>
+                        </div>
+
+                        <!-- Quick Portal Option -->
+                        <button type="button" class="menu-portal-item" id="menu-portal-item">
+                            <span>🏛️ Heritage Portal (All Writers)</span>
+                        </button>
+
+                        <div class="authors-list" id="authors-list">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <div class="discover-action-wrap" id="discover-action-wrap" hidden>
+                            <button class="discover-btn" id="discover-btn" type="button">
+                                <span class="discover-icon">✨</span>
+                                <div class="discover-btn-text">
+                                    <span class="discover-label">Search Wikimedia Archives</span>
+                                    <span class="discover-target" id="discover-target-name">"..."</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-discover-new" id="btn-open-add" type="button" title="Explore Wikimedia collections or discover new writers">
+                    <span class="plus-icon">+</span>
+                    <span>Explore & Add</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Discovery Loading Overlay / Toast -->
+        <div class="discovery-banner" id="discovery-banner" hidden>
+            <div class="spinner"></div>
+            <span class="discovery-banner-text" id="discovery-banner-text">Searching Wikimedia Commons & Wikisource archives...</span>
+        </div>
+
+        <!-- Chat Container / Main Surface -->
+        <main class="chat-area" id="chat-area">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Populated dynamically with Heritage Portal or Chat History -->
+            </div>
+        </main>
+
+        <!-- Input Bar -->
+        <footer class="input-area" id="input-area">
+            <div class="input-box-wrapper">
+                <textarea
+                    id="message-input"
+                    class="message-input"
+                    placeholder="Select a writer above or choose from the heritage portal to begin…"
+                    rows="1"
+                    disabled
+                ></textarea>
+                <div class="input-actions">
+                    <button id="send-btn" class="send-btn" disabled title="Send question (Enter)">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <span class="footer-tag">📚 Sourced from Wikimedia Commons & Wikisource</span>
+                <span class="meta-separator">·</span>
+                <span class="footer-tag">🔒 Strict Author Scope Grounding</span>
+                <span class="meta-separator">·</span>
+                <span class="footer-tag">✨ Powered by Gemini</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Quick Add & Wikimedia Collection Explorer Modal -->
+    <div class="modal-backdrop" id="add-modal" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-header-title-wrap">
+                    <span class="modal-icon">🏛️</span>
+                    <div>
+                        <h3 class="modal-title">Explore Writers & Wikimedia Collections</h3>
+                        <span class="modal-subtitle">Directly query Wikimedia Commons & Wikisource</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modal-close-btn" type="button">×</button>
+            </div>
+            
+            <p class="modal-desc">
+                Search for any Indian writer by name (e.g. <em>Kalidasa</em>, <em>Sane Guruji</em>, <em>Ghalib</em>) or paste any <strong>Wikimedia Commons Category URL</strong> to discover authors and catalog their digitized manuscripts locally.
+            </p>
+            
+            <form id="modal-form" class="modal-form">
+                <div class="modal-input-wrap">
+                    <input 
+                        type="text" 
+                        id="modal-author-input" 
+                        class="modal-input" 
+                        placeholder="e.g. Bankim Chandra Chattopadhyay or Category:Marathi-language_books" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Curated Category Chips -->
+                <div class="collection-chips-section">
+                    <span class="chips-label">Browse Wikimedia Curated Collections:</span>
+                    <div class="collection-chips">
+                        <button type="button" class="chip-btn" data-category="Category:Marathi-language_books">
+                            <span>📙 Marathi Sahitya</span>
+                        </button>
+                        <button type="button" class="chip-btn" data-category="Category:Bengali scanned books by writer">
+                            <span>📕 Bengali Writers</span>
+                        </button>
+                        <button type="button" class="chip-btn" data-category="Category:Hindi-language books">
+                            <span>📗 Hindi Literature</span>
+                        </button>
+                        <button type="button" class="chip-btn" data-category="Category:Sanskrit-language books">
+                            <span>📘 Sanskrit Classics</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Discovered Authors List Container -->
+                <div class="category-results" id="category-results" hidden>
+                    <div class="results-header">
+                        <span class="results-title" id="results-title">Discovered Writers:</span>
+                    </div>
+                    <div class="results-grid" id="results-grid"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="modal-submit-btn">
+                        <span>Search & Catalog</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

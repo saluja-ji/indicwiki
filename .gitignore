@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+*.env
+
+# Binaries
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test & coverage
+*.out
+*.test
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
