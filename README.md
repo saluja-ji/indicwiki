@@ -257,6 +257,4 @@ For a comprehensive deep dive into the system architecture, mathematical models,
 
 ---
 
-## 📜 License
 
-This project is licensed under the MIT License — see the LICENSE file for details. Digitized book scans and metadata are sourced from public-domain and Creative Commons resources on Wikimedia Commons and Wikisource.
