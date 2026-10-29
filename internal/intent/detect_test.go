@@ -3,7 +3,7 @@ package intent
 import (
 	"testing"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/config"
 )
 
 // testAuthor is a sample author used across all tests.

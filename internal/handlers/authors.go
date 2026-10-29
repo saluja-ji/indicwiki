@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/wikimedia"
+	"github.com/saluja-ji/indicwiki/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/wikimedia"
 )
 
 // AuthorsHandler responds to GET /api/authors by returning our full catalog of authors and their books.

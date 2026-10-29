@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/config"
 )
 
 // BuildSystemPrompt crafts a focused system instruction for the selected author.

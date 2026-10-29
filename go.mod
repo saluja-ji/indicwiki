@@ -1,4 +1,4 @@
-module github.com/pushpit-saluja/indic-lit-assistant
+module github.com/saluja-ji/indicwiki
 
 go 1.26.5
 

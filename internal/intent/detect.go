@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/config"
 )
 
 // Supported intent types

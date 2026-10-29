@@ -29,7 +29,7 @@ type Client struct {
 // NewClient sets up a fresh LLM client with your API key and preferred Gemini model.
 func NewClient(apiKey string, modelName string) *Client {
 	if modelName == "" {
-		modelName = "gemini-2.0-flash"
+		modelName = "gemini-3.5-flash"
 	}
 	return &Client{
 		apiKey:    apiKey,
@@ -41,6 +41,10 @@ func NewClient(apiKey string, modelName string) *Client {
 func (c *Client) Chat(ctx context.Context, systemPrompt string, messages []Message) (string, error) {
 	maxRetries := 3
 	var lastErr error
+
+	// Fail fast if Gemini hangs instead of leaving the user waiting indefinitely
+	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
 
 	for attempt := 0; attempt < maxRetries; attempt++ {
 		if attempt > 0 {

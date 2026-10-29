@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/config"
 )
 
 // Client manages HTTP requests to Wikimedia Commons and Wikisource, ensuring we stay within API rate limits and cache results for speed.
@@ -43,7 +43,7 @@ func NewClient() *Client {
 			Timeout: 10 * time.Second,
 		},
 		// Wikimedia API requires a descriptive User-Agent header with contact/app info so requests aren't throttled
-		userAgent:     "IndicLiteratureAssistant/1.0 (https://github.com/pushpit-saluja/indic-lit-assistant; contact: educational-research@example.com)",
+		userAgent:     "IndicLiteratureAssistant/1.0 (https://github.com/saluja-ji/indicwiki; contact: educational-research@example.com)",
 		rateLimiter:   time.Tick(60 * time.Millisecond), // Cap outbound requests at ~16 req/sec to stay safely within Wikimedia's guidelines
 		categoryCache: make(map[string]cachedCategory),
 		authorCache:   make(map[string]cachedAuthor),
@@ -182,6 +182,10 @@ func (c *Client) SearchAuthor(ctx context.Context, authorQuery string) (*config.
 	}
 
 	if len(booksMap) == 0 {
+		// Retry once without honorifics, e.g. "Sant Tukaram" -> "Tukaram"
+		if stripped := stripHonorific(authorQuery); stripped != authorQuery {
+			return c.SearchAuthor(ctx, stripped)
+		}
 		return nil, fmt.Errorf("no literary works found on Wikimedia Commons or Wikisource for '%s'", authorQuery)
 	}
 
@@ -857,4 +861,17 @@ func extractAuthorAndTitleFromFile(fileName string) (string, string) {
 	}
 
 	return "", ""
+}
+
+// stripHonorific removes a leading title such as "Sant" or "Swami" from an author query.
+func stripHonorific(name string) string {
+	words := strings.Fields(name)
+	if len(words) < 2 {
+		return name
+	}
+	switch strings.ToLower(strings.TrimSuffix(words[0], ".")) {
+	case "sant", "saint", "shri", "sri", "swami", "pandit", "maharshi", "acharya", "guru", "dr":
+		return strings.Join(words[1:], " ")
+	}
+	return name
 }

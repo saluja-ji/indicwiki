@@ -5,9 +5,9 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/intent"
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/llm"
+	"github.com/saluja-ji/indicwiki/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/intent"
+	"github.com/saluja-ji/indicwiki/internal/llm"
 )
 
 // ChatHandler handles incoming POST /api/chat requests, routing book requests to archive links and sending literary questions to Gemini.

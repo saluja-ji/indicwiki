@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/pushpit-saluja/indic-lit-assistant/internal/config"
+	"github.com/saluja-ji/indicwiki/internal/config"
 )
 
 func TestChatHandler_RedirectAndClarify(t *testing.T) {

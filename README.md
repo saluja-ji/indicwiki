@@ -86,7 +86,7 @@ GOOGLE_API_KEY="your-google-ai-studio-api-key"
 
 # Optional configurations (defaults shown)
 PORT=8080
-GEMINI_MODEL="gemini-2.0-flash"
+GEMINI_MODEL="gemini-3.5-flash"
 AUTHORS_FILE="authors.json"
 ```
 
